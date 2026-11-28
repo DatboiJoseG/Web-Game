@@ -215,3 +215,7 @@
 .player {
   background: limegreen;
 }
+
+.collectible {
+  background: gold;
+}
