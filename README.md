@@ -1,3 +1,8 @@
+# Web-Game
+This is a web game that is created using react.
+
+# Anthing after this comment was automatically generated
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
