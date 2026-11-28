@@ -6,15 +6,15 @@ const BOARD_SIZE = 20;
 export function Header() {
   return (
     <header className="header">
-      <h1 className="header-title">Snake Game</h1>
+      <h1 className="header-title">*Insert name for this* Game</h1>
     </header>
   );
 }
 
 export default function App() {
-  const [head, setHead] = useState({ x: 10, y: 10 })
+  const [player, setPlayer] = useState({ x: 10, y: 10 })
 
-  const headIndex = head.y * BOARD_SIZE + head.x
+  const playerIndex = player.y * BOARD_SIZE + player.x
 
 
   useEffect(() => {
@@ -22,33 +22,33 @@ export default function App() {
     if (event.key === "ArrowRight") {
       event.preventDefault()
       
-      setHead(previousHead => ({
-        x: Math.min(previousHead.x + 1, BOARD_SIZE - 1),
-        y: previousHead.y,
+      setPlayer(previousPlayer => ({
+        x: Math.min(previousPlayer.x + 1, BOARD_SIZE - 1),
+        y: previousPlayer.y,
       }))
     }
     else if (event.key === "ArrowLeft") {
       event.preventDefault()
 
-        setHead(previousHead => ({
-        x: Math.max(previousHead.x - 1, 0),
-        y: previousHead.y,
+        setPlayer(previousPlayer => ({
+        x: Math.max(previousPlayer.x - 1, 0),
+        y: previousPlayer.y,
       }))
     }
     else if (event.key === "ArrowUp") {
       event.preventDefault()
 
-        setHead(previousHead => ({
-        x: previousHead.x,
-        y: Math.max(previousHead.y - 1, 0),
+        setPlayer(previousPlayer => ({
+        x: previousPlayer.x,
+        y: Math.max(previousPlayer.y - 1, 0),
       }))
     }
     else if (event.key === "ArrowDown") {
       event.preventDefault()
 
-        setHead(previousHead => ({
-        x: previousHead.x,
-        y: Math.min(previousHead.y + 1, BOARD_SIZE - 1),
+        setPlayer(previousPlayer => ({
+        x: previousPlayer.x,
+        y: Math.min(previousPlayer.y + 1, BOARD_SIZE - 1),
       }))
     }
 
@@ -68,8 +68,8 @@ export default function App() {
 
           let cellClass = 'cell'
 
-          if (index === headIndex) {
-            cellClass = 'cell snake_head'
+          if (index === playerIndex) {
+            cellClass = 'player snake_head'
           }
 
           return <div key={index} className={cellClass} />
